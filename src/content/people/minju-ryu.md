@@ -16,5 +16,5 @@ github: https://github.com/minij02
 linkedin: https://www.linkedin.com/in/%EB%AF%BC%EC%A3%BC-%EB%A5%98-b46203317/
 photo: minju-ryu.jpg
 order: 30
-visible: true
+visible: false
 ---
