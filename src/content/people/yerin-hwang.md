@@ -16,9 +16,6 @@ bioShortKo: >-
   언어·멀티모달 모델을 평가자나 에이전트로 쓸 때, 또 모델이 주어진 지시를 따라야 할 때 생기는
   신뢰성 문제를 연구합니다. 이런 실패를 어떻게 측정하고 줄일 수 있을지가 주된 관심사입니다.
   서울대학교에서 인공지능 전공으로 박사학위를, 전기정보공학부에서 학사학위를 받았습니다.
-bioLongKo: >-
-  동국대학교에 오기 전에는 SNU MILAB과 LG AI Research, 그리고 독일 Max Planck Institute for
-  Security and Privacy에서 연구했습니다.
 interests:
   - Natural Language Processing
   - Large Language Models
@@ -38,6 +35,3 @@ photo: yerin-hwang.jpg
 order: 1
 visible: true
 ---
-
-Before joining Dongguk University, she conducted research at SNU MILAB, LG AI
-Research, and the Max Planck Institute for Security and Privacy in Germany.
