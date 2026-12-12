@@ -1,11 +1,11 @@
 ---
 name: Hyunjun Cho
 nameKo: 조현준
-role: Research Intern
-roleKo: 연구 인턴
+role: M.S. Student
+roleKo: 석사과정
 lead: false
-affiliation: Department of Human-AI Engineering, Sangmyung University
-affiliationKo: 상명대학교 휴먼AI공학전공
+affiliation: Department of Computer Science and Artificial Intelligence, Dongguk University
+affiliationKo: 동국대학교 컴퓨터AI학부
 interests:
   - Reliable LLM Agents
   - Instruction Following
@@ -13,6 +13,6 @@ interests:
 email: hyunjunc02@gmail.com
 github: https://github.com/gjm5032
 photo: hyunjun-cho.jpg
-order: 50
+order: 2
 visible: true
 ---
