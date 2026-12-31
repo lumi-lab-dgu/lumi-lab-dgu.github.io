@@ -1,25 +1,22 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'zod';
+import { researchAreas } from './data/research';
+
+const areaIds = researchAreas.map((area) => area.id);
 
 /**
  * Ongoing and past research projects.
- * The Markdown body holds the long-form description shown on /research/.
+ * The Markdown body holds the description shown on /research/.
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
-    /** Optional shorter title for tight layouts (cards, nav). */
-    shortTitle: z.string().optional(),
-    /** One- or two-sentence summary used on the home page card. */
-    summary: z.string(),
     status: z.enum(['ongoing', 'completed', 'paused']),
     tags: z.array(z.string()).default([]),
     /** Lower numbers appear first. */
     order: z.number().int().default(100),
-    /** Featured projects appear on the home page. */
-    featured: z.boolean().default(false),
     /** Set to false to keep a draft out of the built site. */
     visible: z.boolean().default(true),
     /** Anchor id used on /research/. Falls back to the file name. */
@@ -38,8 +35,6 @@ const projectsKo = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects-ko' }),
   schema: z.object({
     title: z.string(),
-    shortTitle: z.string().optional(),
-    summary: z.string(),
   }),
 });
 
@@ -49,6 +44,10 @@ const people = defineCollection({
   schema: z.object({
     name: z.string(),
     nameKo: z.string().optional(),
+    /**
+     * Members with the same role are listed together. The heading of each group
+     * is set in `people.groups` in src/data/i18n.ts.
+     */
     role: z.string(),
     roleKo: z.string().optional(),
     /** Set true for the PI so the profile renders in the lead position. */
@@ -79,7 +78,10 @@ const people = defineCollection({
   }),
 });
 
-/** Publications. Frontmatter only — the Markdown body is unused. */
+/**
+ * Publications. Frontmatter only — the Markdown body is unused.
+ * The small figure beside a paper is found by file name, see PaperFigure.astro.
+ */
 const publications = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/publications' }),
   schema: z.object({
@@ -88,7 +90,10 @@ const publications = defineCollection({
     authors: z.array(z.string()).min(1),
     venue: z.string(),
     year: z.number().int(),
+    /** What the paper found, in one or two plain sentences. */
     description: z.string().optional(),
+    /** Research areas (ids from src/data/research.ts) the paper is listed under. */
+    areas: z.array(z.enum(areaIds)).default([]),
     paperUrl: z.url().optional(),
     pdfUrl: z.url().optional(),
     codeUrl: z.url().optional(),
@@ -107,7 +112,7 @@ const publications = defineCollection({
 });
 
 /**
- * News. Intentionally empty at launch.
+ * News.
  *
  * The site has no news UI at all until the first visible entry exists: no
  * section, no nav item, no placeholder. Adding one Markdown file here makes
