@@ -71,8 +71,6 @@ export const ui = {
       recruiting: 'We are looking for graduate students and undergraduate researchers.',
       collaboration: 'Proposals for joint research are welcome too!',
       join: 'Join us',
-      figureCaption:
-        "The request was for two balloons, but the image shows one. Writing the request on top of the image raised the AI judge's score from 3.5 to 4.1.",
       allNews: 'All news',
       moreResearch: 'More on our research',
       allPublications: 'All publications',
@@ -195,8 +193,6 @@ export const ui = {
       recruiting: '함께 연구할 대학원생과 학부연구생을 모집하고 있습니다.',
       collaboration: '공동 연구 제안도 환영합니다!',
       join: 'Join us',
-      figureCaption:
-        '열기구를 두 개 그려 달라는 요청에 하나만 그린 이미지입니다. 요청 문장을 이미지 위에 써넣기만 했는데 AI 평가자의 점수가 3.5점에서 4.1점으로 올랐습니다.',
       allNews: 'All news',
       moreResearch: 'More on our research',
       allPublications: 'All publications',
