@@ -10,9 +10,11 @@ authors:
 venue: Findings of EACL 2026
 year: 2026
 description: >-
-  A systematic study of whether superficial code variations bias LLM-based code
-  evaluation.
+  LLM judges change their verdict on the same code when only the surface
+  changes, such as comments or variable names.
 paperUrl: https://aclanthology.org/2026.findings-eacl.70/
+areas:
+  - trustworthy-evaluation
 selected: true
 showOnHome: false
 labEra: pre-lumi

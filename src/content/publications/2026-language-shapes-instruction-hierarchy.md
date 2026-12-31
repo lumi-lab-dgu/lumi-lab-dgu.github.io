@@ -7,8 +7,13 @@ authors:
 venue: EMNLP 2026
 year: 2026
 description: >-
-  A study of how the language a prompt is written in affects whether
-  multilingual models respect instruction priority.
+  The same conflict between instructions can be resolved correctly in one
+  language and wrongly in another. Tested on 13 models in six languages with
+  a new benchmark, XIH-Bench.
+paperUrl: https://aclanthology.org/2026.emnlp-main.2153/
+areas:
+  - instructions-and-agents
+  - data-and-korean-nlp
 selected: true
 showOnHome: false
 labEra: pre-lumi

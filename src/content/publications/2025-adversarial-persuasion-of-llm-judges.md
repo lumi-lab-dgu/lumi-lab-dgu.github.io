@@ -9,9 +9,11 @@ authors:
 venue: Findings of EMNLP 2025
 year: 2025
 description: >-
-  A study of how persuasive language can shift LLM-judge decisions on
-  correctness-based evaluation tasks.
+  Adding a persuasive sentence to a wrong math solution raises the score that
+  LLM judges give it.
 paperUrl: https://aclanthology.org/2025.findings-emnlp.790/
+areas:
+  - trustworthy-evaluation
 selected: true
 showOnHome: false
 labEra: pre-lumi

@@ -12,8 +12,11 @@ authors:
 venue: EMNLP 2026
 year: 2026
 description: >-
-  A benchmark study of how instruction-hierarchy compliance deteriorates as
-  multiple conflicts accumulate.
+  As more rules conflict, most models follow the higher-priority instruction
+  less and less. Tested on 21 LLMs with a new benchmark, MIH-Bench.
+paperUrl: https://aclanthology.org/2026.emnlp-main.2261/
+areas:
+  - instructions-and-agents
 selected: true
 showOnHome: true
 labEra: pre-lumi
