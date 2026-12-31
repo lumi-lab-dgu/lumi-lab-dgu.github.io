@@ -16,4 +16,5 @@ large photos), put the same file in `src/assets/people/` instead — that
 location is checked first. If neither file exists, the People page renders a
 `YH` initials placeholder instead of a broken image.
 
-A roughly square image of at least 480×480 px works best.
+Photos are cropped to 4:5, so an upright portrait of at least 400×500 px works
+best.
