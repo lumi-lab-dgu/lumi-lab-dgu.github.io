@@ -241,14 +241,7 @@ stay hidden, because the page intro already says so.
 showOnHome: true
 ```
 
-The home page shows at most four such publications, newest first. The paper
-used in the opening figure is left out of that list.
-
-**Change the opening figure of the home page**
-
-The figure at the top of the home page is the figure of one paper. To use
-another paper, change the id next to `introPaper` in `src/views/HomePage.astro`
-and rewrite `figureCaption` in `src/data/i18n.ts`.
+The home page shows at most four such publications, newest first.
 
 ### Add the first news item
 
