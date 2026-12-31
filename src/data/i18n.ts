@@ -3,11 +3,14 @@
  *
  * What deliberately stays in English in BOTH versions:
  *   - the lab name and its expansion
- *   - publication titles, authors, venues and link labels
- *   - research keywords / tag chips
+ *   - navigation labels and page titles, which are single words
+ *   - publications, news items and research keywords
  *
  * Those are the parts that keep growing, so single-sourcing them means adding a
  * paper never requires a translation. Only the prose below is doubled.
+ *
+ * Writing the prose: short, plain sentences that say one thing each. Keep both
+ * languages saying the same things.
  */
 
 export const locales = ['en', 'ko'] as const;
@@ -39,393 +42,257 @@ export function localeHref(locale: Locale, path: string): string {
   return normalised === '/' ? '/ko/' : `/ko${normalised}`;
 }
 
-export function otherLocale(locale: Locale): Locale {
-  return locale === 'en' ? 'ko' : 'en';
-}
+/** English in both versions: short labels that Korean lab sites also leave in English. */
+const nav = {
+  home: 'Home',
+  news: 'News',
+  research: 'Research',
+  people: 'People',
+  publications: 'Publications',
+  join: 'Join',
+  contact: 'Contact',
+} as const;
 
 export const ui = {
   en: {
-    nav: {
-      home: 'Home',
-      research: 'Research',
-      people: 'People',
-      publications: 'Publications',
-      join: 'Join',
-      contact: 'Contact',
-      news: 'News',
-    },
+    nav,
     common: {
       skipToContent: 'Skip to content',
       languageLabel: 'Language',
-      ongoing: 'Ongoing',
-      completed: 'Completed',
-      paused: 'Paused',
-      learnMore: 'Learn more',
-      emailAria: 'Email Prof. Yerin Hwang',
       mainNav: 'Main',
       mobileNav: 'Main (mobile)',
-      footerNav: 'Footer',
       menu: 'Menu',
-      email: 'Email',
     },
     home: {
       metaDescription:
-        'LUMI Lab—Language Understanding and Machine Intelligence—at Dongguk University studies trustworthy language and multimodal models, reliable AI agents, evaluation, instruction following, and feedback.',
-      heroLead:
-        'We research natural language processing, large language models, and trustworthy AI—including LLM evaluation, reliable agents, multimodal systems, and AI safety—under Prof. Yerin Hwang at Dongguk University.',
-      exploreResearch: 'Explore our research',
-      joinLumi: 'Join LUMI',
-      heroRecruiting:
-        'We are growing. Graduate students, undergraduate research interns, and research collaborators are welcome to get in touch.',
-      missionTitle: 'Researching reliability where it matters most',
-      missionBody:
-        'Our work sits at the intersection of natural language processing, trustworthy AI, agentic systems, and multimodal evaluation. Strong benchmark scores say little about how a model behaves once instructions conflict, evaluations carry bias, or a first attempt needs fixing. We investigate where AI systems fail under that kind of realistic pressure, and build the benchmarks, analyses, and methods that make their behavior more reliable.',
-      projectsEyebrow: 'Ongoing Projects',
-      projectsTitle: 'What we are working on',
-      projectsIntro:
-        'Capable systems still fall short in real use. Right now we focus on three of those gaps: weighing cost against capability, keeping priorities straight under conflict, and recovering from a result that missed.',
-      exploreAllResearch: 'Explore all research',
-      areasEyebrow: 'Research Areas',
-      areasTitle: 'From evaluation to reliable action',
-      areasIntro:
-        'We study intelligence not only through what models know, but through how they judge, follow priorities, interact with tools, and respond when their first attempt is wrong.',
-      pubsEyebrow: 'Publications',
-      pubsTitle: 'Selected Work by the PI',
-      pubsIntro: 'Selected research that informs the questions we are pursuing at LUMI.',
-      viewAllPublications: 'View all publications',
-      newsEyebrow: 'News',
-      newsTitle: 'Latest from the lab',
+        'LUMI Lab is a natural language processing group at Dongguk University led by Prof. Yerin Hwang. We work on LLM evaluation, agents, multimodal models, and AI safety.',
+      intro:
+        'LUMI Lab is a natural language processing group at Dongguk University, led by Prof. Yerin Hwang. We study when and why large language models (LLMs) make mistakes, and how to make them more dependable. Our main topics are LLM evaluation, agents, multimodal models, and AI safety.',
+      recruiting: 'We are looking for graduate students and undergraduate researchers.',
+      collaboration: 'Proposals for joint research are welcome too!',
+      join: 'Join us',
+      figureCaption:
+        "The request was for two balloons, but the image shows one. Writing the request on top of the image raised the AI judge's score from 3.5 to 4.1.",
       allNews: 'All news',
-    },
-    cta: {
-      eyebrow: 'Join LUMI',
-      title: 'Come work on these questions with us.',
-      body: 'We welcome students and collaborators who want to study trustworthy AI through careful experiments and evaluations they can stand behind.',
-      primary: 'Research opportunities',
-      secondary: 'Contact us',
+      moreResearch: 'More on our research',
+      allPublications: 'All publications',
     },
     research: {
       metaDescription:
-        'LUMI Lab studies reliability in language and multimodal AI: trustworthy evaluation, reliable agents, feedback and correction, and data-centric Korean NLP.',
-      kicker: 'What we study',
-      title: 'Reliable AI under conflict, uncertainty, and feedback',
+        'Research at LUMI Lab: trustworthy evaluation, instruction following and agents, multimodal models and feedback, and data and Korean NLP.',
       intro:
-        'Powerful models often look reliable in clean, single-turn tests and fail when objectives conflict, evaluation signals are biased, tools carry different costs, or an earlier output must be repaired. Our research turns these pressure points into measurable questions and uses controlled experiments to understand both observable behavior and the mechanisms behind it.',
-      areasEyebrow: 'Research Areas',
-      areasTitle: 'Four directions',
-      areasIntro:
-        'Each area asks where a capability that looks solid in aggregate breaks down under a more demanding setting.',
-      ongoingEyebrow: 'Ongoing Projects',
-      ongoingTitle: 'What we are working on now',
-      ongoingIntro: 'Three directions currently drive most of the experimental work.',
+        'Language models with high benchmark scores still make surprising mistakes in real use. We run experiments to find out when these mistakes happen, and study how to measure and reduce them.',
+      areas: 'Research areas',
+      projects: 'Ongoing projects',
+      completed: 'Completed projects',
+      relatedPapers: 'Related papers',
       projectPage: 'Project page',
-      methodologyEyebrow: 'Methodology',
-      methodologyTitle: 'How we work',
-      methodologyBody:
-        'We combine benchmark design, behavioral evaluation, human and model-based analysis, and controlled experiments. Across projects, we aim to separate capabilities that are usually measured together, so that an evaluation tells us not just whether a system failed, but which ability failed and under what conditions.',
-      collabEyebrow: 'Collaboration',
-      collabTitle: 'Work with us',
-      collabIntro:
-        'We are open to academic and industry collaboration on evaluation, agent reliability, and AI safety, and to students who want to take on these questions with us.',
-      researchOpportunities: 'Research opportunities',
     },
     people: {
       metaDescription:
-        'Prof. Yerin Hwang leads LUMI Lab in the Department of Computer Science and Artificial Intelligence at Dongguk University, researching trustworthy language models, LLM evaluation, reliable agents, and multimodal systems.',
-      researchInterests: 'Research interests',
-      links: 'Links',
-      cv: 'CV (PDF)',
-      labMembers: 'Lab members',
-      publicationsHeading: 'Publications',
-      publicationsNote:
-        'Work produced after the launch of LUMI Lab will be marked separately as LUMI Lab research.',
-      publicationsShow: 'Show publications',
-      publicationsHide: 'Hide publications',
-      growingTitle: 'We are growing',
-      growingBody:
-        'New members will be added here as LUMI grows. We welcome inquiries from prospective graduate students and undergraduate research interns who are excited about trustworthy AI and careful empirical research.',
-      joinLumi: 'Join LUMI',
-      portraitPending: 'portrait not yet added',
-      portraitOf: 'Portrait of',
+        'Members of LUMI Lab at Dongguk University, led by Prof. Yerin Hwang.',
+      /** Keyed by the `role` field of the people files. */
+      groups: {
+        'Assistant Professor': 'Principal investigator',
+        'Ph.D. Student': 'Ph.D. students',
+        'M.S. Student': 'M.S. students',
+        'Undergraduate Research Intern': 'Undergraduate researchers',
+      },
+      interests: 'Interests',
+      cv: 'CV',
+      linksOf: 'Links for {name}',
+      portraitOf: 'Portrait of {name}',
     },
     publications: {
       metaDescription:
-        'Selected publications and prior work by Prof. Yerin Hwang, covering LLM-as-a-Judge evaluation, instruction following, multimodal evaluation, and AI safety.',
-      eyebrow: 'Publications',
-      title: 'Selected Publications and Prior Work',
-      intro:
-        'This page currently highlights selected publications by the PI. Work produced after the launch of LUMI Lab will be marked separately as LUMI Lab research.',
-      jumpToYear: 'Jump to year',
-      equalContribution: '* Equal contribution.',
-      equalContributionSr: 'An asterisk after an author name indicates equal contribution.',
+        'Papers by Prof. Yerin Hwang and LUMI Lab on LLM evaluation, instruction following, multimodal models, and AI safety.',
+      intro: 'Selected papers by Prof. Yerin Hwang. The full list is on',
+      introEnd: '.',
+      equalContribution: '* Equal contribution',
     },
     join: {
       metaDescription:
-        'LUMI Lab welcomes prospective graduate students, undergraduate research interns, and research collaborators interested in trustworthy language models, reliable agents, multimodal evaluation, and AI safety.',
-      kicker: 'Join LUMI',
-      title: 'Build careful, useful, and trustworthy AI research with us',
+        'LUMI Lab at Dongguk University is looking for graduate students and undergraduate researchers interested in LLM evaluation, agents, multimodal models, and AI safety.',
       intro:
-        'We welcome inquiries from prospective graduate students, undergraduate research interns, and research collaborators interested in trustworthy language models, reliable agents, multimodal evaluation, and AI safety. We value curiosity, initiative, careful experimentation, clear communication, and respect for collaborators.',
-      opportunitiesEyebrow: 'Opportunities',
-      opportunitiesTitle: 'Who we are looking for',
-      opportunities: [
+        'LUMI Lab is looking for graduate students and undergraduate researchers. If you would like to work with us, please get in touch!',
+      positions: 'Who we look for',
+      positionList: [
         {
           title: 'Graduate students',
-          text: 'Prospective graduate students who want to work on trustworthy LLMs, agent reliability, evaluation, or multimodal systems are encouraged to introduce their interests and prior experience.',
+          text: 'We are looking for people who want to study topics such as LLM evaluation, agents, multimodal models, or AI safety in depth at graduate school. If you are not sure whether your background fits, please ask anyway.',
         },
         {
-          title: 'Undergraduate research interns',
-          text: 'Undergraduate students can inquire about research internships. Prior research is helpful but not required; evidence of initiative, solid programming foundations, and willingness to read and test ideas carefully is especially valuable.',
+          title: 'Undergraduate researchers',
+          text: 'We are looking for undergraduates who want to get started in research. It helps if you know the basics of programming, look things up on your own, and are ready to read a paper through to the end.',
         },
         {
-          title: 'Collaboration and projects',
-          text: 'We welcome research collaboration, project participation, and proposal discussions with academic and industry partners whose goals align with the research of the lab.',
+          title: 'Collaboration',
+          text: 'Proposals for joint research or projects from other labs and companies are also welcome.',
         },
       ],
-      emailEyebrow: 'Getting in touch',
-      emailTitle: 'Writing your first email',
-      emailIntro: 'There is no required format. Three things are useful to know:',
+      apply: 'How to apply',
+      applyIntro:
+        'Please email these three things to Prof. Yerin Hwang. There is no form to fill in.',
       checklist: [
-        'a short introduction',
-        'what you would like to work on, and what draws you to it',
-        'your CV',
+        'A few lines about yourself',
+        'The research you would like to do, and why',
+        'Your CV',
       ],
-      transcriptNote:
-        'Transcripts, code samples, a start date and links to past work are all welcome, though none are expected. If you are unsure whether your background fits, write anyway.',
-      disclaimer:
-        'An inquiry does not constitute an admission or appointment offer. Formal university admission requirements and timelines apply separately.',
-      faqEyebrow: 'FAQ',
-      faqTitle: 'Common questions',
+      applyNote:
+        'If you have a transcript, or code and reports you have written, please send them along. It also helps to know when you could start.',
+      admission: 'Graduate admission is separate. You need to apply through Dongguk University.',
+      faqTitle: 'FAQ',
       faq: [
         {
-          question: 'Do I need a fully formed research topic?',
-          answer:
-            'No. A concrete area of interest and evidence that you have explored it are enough for an initial inquiry.',
+          question: 'Can I apply without research experience?',
+          answer: 'Yes, it is fine if this is your first time. It helps to know the basics of programming, though.',
         },
         {
-          question: 'Is prior research required for undergraduate interns?',
+          question: 'Do I need to have a topic in mind?',
           answer:
-            'No, but programming fundamentals, initiative, and willingness to read papers carefully are important.',
+            'No. It is enough to tell us which area interests you and what you have looked into so far.',
         },
         {
-          question: 'Can I propose a collaboration?',
-          answer: 'Yes. Briefly describe the shared problem, expected contribution, and timeline.',
+          question: 'How do I propose a collaboration?',
+          answer:
+            'Email us the problem you would like to work on together, the role you expect, and a rough timeline.',
         },
       ],
     },
     contact: {
       metaDescription:
-        'Contact LUMI Lab at Dongguk University. Email Prof. Yerin Hwang about prospective-student inquiries, research collaboration, or project discussions.',
-      kicker: 'Contact',
-      title: 'Contact',
-      lead: 'For prospective-student inquiries, research collaboration, or project discussions, email Prof. Yerin Hwang.',
-      labelEmail: 'Email',
-      labelDepartment: 'Department',
-      labelInstitution: 'Institution',
-      labelAddress: 'Address',
-      labelAddressKo: 'Address (Korean)',
-      linksHeading: 'Links',
-      linksNav: 'Contact and profile links',
-      personalWebsite: 'Personal Website',
+        'Contact LUMI Lab at Dongguk University, Seoul. Email Prof. Yerin Hwang about joining the lab, joint research, or projects.',
+      intro: 'For questions about joining the lab, joint research, or projects, please send an email.',
+      email: 'Email',
+      affiliation: 'Affiliation',
+      address: 'Address',
+      addressOther: 'Address in Korean',
+      links: 'Links',
+      personalWebsite: 'Personal website',
     },
     notFound: {
-      metaDescription: 'The page you are looking for does not exist or may have moved.',
-      title: 'This page wandered off the research path.',
-      body: 'The page you are looking for does not exist or may have moved.',
-      cta: 'Back to LUMI',
+      metaDescription: 'The page you are looking for does not exist.',
+      title: 'Page not found',
+      body: 'This page does not exist, or its address has changed.',
+      back: 'Go to the home page',
     },
   },
 
   ko: {
-    // Navigation and action labels stay English in both versions: they are
-    // interface furniture, they are short, and Korean lab sites conventionally
-    // leave them in English. Only prose is translated.
-    nav: {
-      home: 'Home',
-      research: 'Research',
-      people: 'People',
-      publications: 'Publications',
-      join: 'Join',
-      contact: 'Contact',
-      news: 'News',
-    },
+    nav,
     common: {
       skipToContent: '본문으로 건너뛰기',
       languageLabel: '언어',
-      ongoing: '진행 중',
-      completed: '완료',
-      paused: '중단',
-      learnMore: 'Learn more',
-      emailAria: '황예린 교수에게 메일 보내기',
       mainNav: '주 메뉴',
       mobileNav: '주 메뉴 (모바일)',
-      footerNav: '푸터 메뉴',
       menu: 'Menu',
-      email: 'Email',
     },
     home: {
       metaDescription:
-        'LUMI Lab은 동국대학교 컴퓨터AI학부 황예린 교수 연구실입니다. 자연어처리와 대규모 언어모델을 중심으로 LLM 평가, 에이전트 신뢰성, 멀티모달 평가, AI 안전성을 연구합니다.',
-      heroLead:
-        'LUMI Lab은 동국대학교 컴퓨터AI학부 황예린 교수 연구실입니다. 자연어처리와 대규모 언어모델(LLM)을 중심으로 신뢰할 수 있는 AI를 연구하며, LLM 평가와 에이전트 신뢰성, 멀티모달 평가, AI 안전성이 주요 주제입니다.',
-      exploreResearch: 'Explore our research',
-      joinLumi: 'Join LUMI',
-      heroRecruiting:
-        '연구실을 함께 만들어 갈 대학원생, 학부 연구인턴, 공동 연구자의 연락을 환영합니다!',
-      missionTitle: 'AI가 어디서 무너지는지를 연구합니다',
-      missionBody:
-        '자연어처리와 신뢰할 수 있는 AI, LLM 에이전트, 멀티모달 평가가 만나는 지점을 연구합니다. 벤치마크 점수가 높다고 해서 지시가 충돌하거나 평가가 편향되거나 앞선 결과를 고쳐야 하는 상황까지 잘 넘긴다는 보장은 없습니다. 저희는 모델이 이런 현실적인 조건에서 어디서부터 어긋나는지 확인하고, 그 동작을 개선할 benchmark와 분석 방법을 만듭니다.',
-      projectsEyebrow: '진행 중인 연구',
-      projectsTitle: '지금 다루고 있는 문제',
-      projectsIntro:
-        '성능이 좋은 시스템도 실제 환경에서는 부족한 부분이 남습니다. 지금은 세 가지를 다루고 있습니다. 기능과 비용을 함께 따지는 판단, 지시가 충돌할 때 우선순위를 지키는 일, 그리고 어긋난 결과에서 회복하는 능력입니다.',
-      exploreAllResearch: 'Explore all research',
-      areasEyebrow: '연구 분야',
-      areasTitle: '평가부터 실제 동작까지',
-      areasIntro:
-        '모델이 무엇을 아는지보다 어떻게 판단하는지를 봅니다. 무엇을 먼저 따르는지, 도구를 어떻게 쓰는지, 첫 시도가 틀렸을 때 어떻게 대응하는지가 관심사입니다.',
-      pubsEyebrow: 'Publications',
-      pubsTitle: '지도교수 주요 논문',
-      pubsIntro: '현재 LUMI Lab에서 이어가고 있는 연구의 바탕이 된 논문들입니다.',
-      viewAllPublications: 'View all publications',
-      newsEyebrow: '소식',
-      newsTitle: '연구실 소식',
+        '동국대학교 컴퓨터AI학부 황예린 교수가 이끄는 자연어처리 연구실 LUMI Lab입니다. LLM 평가, 에이전트, 멀티모달 모델, AI 안전성을 연구합니다.',
+      intro:
+        'LUMI Lab은 동국대학교 컴퓨터AI학부 황예린 교수가 이끄는 자연어처리 연구실입니다. 대규모 언어모델(LLM)이 언제, 왜 실수하는지 분석하고, 믿고 쓸 수 있는 모델을 만드는 방법을 연구합니다. 주요 연구 주제는 LLM 평가, 에이전트, 멀티모달 모델, AI 안전성입니다.',
+      recruiting: '함께 연구할 대학원생과 학부연구생을 모집하고 있습니다.',
+      collaboration: '공동 연구 제안도 환영합니다!',
+      join: 'Join us',
+      figureCaption:
+        '열기구를 두 개 그려 달라는 요청에 하나만 그린 이미지입니다. 요청 문장을 이미지 위에 써넣기만 했는데 AI 평가자의 점수가 3.5점에서 4.1점으로 올랐습니다.',
       allNews: 'All news',
-    },
-    cta: {
-      eyebrow: '연구실 지원',
-      title: '이 질문들을 함께 파고들 분을 찾습니다.',
-      body: '꼼꼼한 실험과 스스로 납득할 수 있는 평가로 신뢰할 수 있는 AI를 연구하고 싶은 학생과 공동 연구자의 연락을 환영합니다!',
-      primary: 'Research opportunities',
-      secondary: 'Contact us',
+      moreResearch: 'More on our research',
+      allPublications: 'All publications',
     },
     research: {
       metaDescription:
-        'LUMI Lab은 언어·멀티모달 AI의 신뢰성을 연구합니다. 신뢰할 수 있는 평가, 에이전트 신뢰성, 피드백과 수정, 데이터 중심 연구와 한국어 NLP를 다룹니다.',
-      kicker: '무엇을 연구하는가',
-      title: '지시가 충돌하고 평가가 편향될 때도 믿을 수 있는 AI',
+        'LUMI Lab의 연구 분야를 소개합니다. 신뢰할 수 있는 평가, 지시 수행과 에이전트, 멀티모달 모델과 피드백, 데이터와 한국어 자연어처리를 연구합니다.',
       intro:
-        '성능이 좋은 모델도 질문 하나만 깔끔하게 주어진 상황에서는 안정적으로 보입니다. 하지만 목표가 서로 충돌하거나, 평가 신호가 편향되어 있거나, 도구마다 비용이 다르거나, 앞서 내놓은 답을 고쳐야 할 때는 쉽게 무너집니다. 저희는 이런 상황을 측정할 수 있는 문제로 바꾸고, 통제된 실험으로 겉으로 드러나는 동작과 그 이면의 원인을 함께 확인합니다.',
-      areasEyebrow: '연구 분야',
-      areasTitle: '네 가지 방향',
-      areasIntro:
-        '네 분야 모두 평균 점수로는 문제없어 보이는 능력이 조건이 까다로워질 때 어디서부터 무너지는지를 다룹니다.',
-      ongoingEyebrow: '진행 중인 연구',
-      ongoingTitle: '지금 진행 중인 연구',
-      ongoingIntro: '현재 연구실의 실험은 대부분 아래 세 가지 주제를 중심으로 진행됩니다.',
+        '벤치마크 점수가 높은 언어모델도 실제로 써 보면 뜻밖의 실수를 합니다. LUMI Lab은 이런 실수가 언제 생기는지 실험으로 확인하고, 이를 측정하고 줄이는 방법을 연구합니다.',
+      areas: '연구 분야',
+      projects: '진행 중인 연구',
+      completed: '완료한 연구',
+      relatedPapers: '관련 논문',
       projectPage: 'Project page',
-      methodologyEyebrow: '연구 방법',
-      methodologyTitle: '연구하는 방식',
-      methodologyBody:
-        'benchmark 설계, 행동 기반 평가, 사람과 모델을 함께 활용한 분석, 그리고 통제된 실험을 함께 사용합니다. 모든 프로젝트에서 보통 한꺼번에 측정되는 능력들을 따로 떼어 보려 합니다. 시스템이 실패했는지만이 아니라, 어떤 능력이 어떤 조건에서 부족했는지까지 평가가 알려줄 수 있어야 하기 때문입니다.',
-      collabEyebrow: '공동 연구',
-      collabTitle: '함께 연구하기',
-      collabIntro:
-        '평가, 에이전트 신뢰성, AI 안전성 분야의 학계·산업계 공동 연구를 환영합니다. 이 주제를 함께 연구하고 싶은 학생의 연락도 언제든 환영합니다!',
-      researchOpportunities: 'Research opportunities',
     },
     people: {
-      metaDescription:
-        '황예린 교수는 동국대학교 컴퓨터AI학부에서 LUMI Lab을 이끌며 신뢰할 수 있는 언어모델, LLM 평가, 에이전트 신뢰성, 멀티모달 시스템을 연구합니다.',
-      researchInterests: '연구 관심 분야',
-      links: '링크',
-      cv: 'CV (PDF)',
-      labMembers: '연구실 구성원',
-      publicationsHeading: 'Publications',
-      publicationsNote: 'LUMI Lab 설립 이후의 연구는 LUMI Lab 연구로 따로 표시됩니다.',
-      publicationsShow: 'Show publications',
-      publicationsHide: 'Hide publications',
-      growingTitle: '함께할 분을 찾고 있습니다',
-      growingBody:
-        '신뢰할 수 있는 AI와 꼼꼼한 실증 연구에 관심 있는 대학원 진학 희망자와 학부 연구인턴의 문의를 환영합니다!',
-      joinLumi: 'Join LUMI',
-      portraitPending: '사진 준비 중',
-      portraitOf: '사진:',
+      metaDescription: '동국대학교 LUMI Lab의 구성원을 소개합니다. 황예린 교수가 이끌고 있습니다.',
+      groups: {
+        'Assistant Professor': '지도교수',
+        'Ph.D. Student': '박사과정',
+        'M.S. Student': '석사과정',
+        'Undergraduate Research Intern': '학부연구생',
+      },
+      interests: '관심 분야',
+      cv: 'CV',
+      linksOf: '{name} 링크',
+      portraitOf: '{name} 사진',
     },
     publications: {
       metaDescription:
-        '황예린 교수의 주요 논문과 이전 연구입니다. LLM-as-a-Judge 평가, 지시 수행, 멀티모달 평가, AI 안전성을 다룹니다.',
-      eyebrow: 'Publications',
-      title: '주요 논문 및 이전 연구',
-      intro:
-        '이 페이지에는 지도교수의 주요 논문을 정리했습니다. LUMI Lab 설립 이후의 연구는 LUMI Lab 연구로 따로 표시됩니다.',
-      jumpToYear: '연도로 이동',
-      equalContribution: '* 공동 제1저자.',
-      equalContributionSr: '저자 이름 뒤의 별표는 공동 제1저자를 뜻합니다.',
+        '황예린 교수와 LUMI Lab의 논문입니다. LLM 평가, 지시 수행, 멀티모달 모델, AI 안전성을 다룹니다.',
+      intro: '황예린 교수의 주요 논문입니다. 전체 목록은',
+      introEnd: '에서 볼 수 있습니다.',
+      equalContribution: '* 공동 제1저자',
     },
     join: {
       metaDescription:
-        'LUMI Lab은 신뢰할 수 있는 언어모델, LLM 에이전트, 멀티모달 평가, AI 안전성에 관심 있는 대학원생과 학부 연구인턴, 공동 연구자를 모집하고 있습니다.',
-      kicker: '연구실 지원',
-      title: '믿을 수 있는 AI, 함께 연구할 분을 찾습니다',
+        '동국대학교 LUMI Lab에서 LLM 평가, 에이전트, 멀티모달 모델, AI 안전성을 함께 연구할 대학원생과 학부연구생을 모집합니다.',
       intro:
-        '신뢰할 수 있는 언어모델, LLM 에이전트, 멀티모달 평가, AI 안전성에 관심 있는 대학원 진학 희망자와 학부 연구인턴, 그리고 공동 연구자의 문의를 환영합니다. 호기심과 주도성, 꼼꼼한 실험, 분명한 소통, 동료에 대한 존중을 중요하게 생각합니다.',
-      opportunitiesEyebrow: '모집 분야',
-      opportunitiesTitle: '이런 분을 찾고 있습니다',
-      opportunities: [
+        'LUMI Lab은 대학원생과 학부연구생을 모집하고 있습니다. 관심 있는 분의 연락을 환영합니다!',
+      positions: '모집 대상',
+      positionList: [
         {
           title: '대학원생',
-          text: '신뢰할 수 있는 LLM, 에이전트 신뢰성, 평가, 멀티모달 시스템을 연구하고 싶은 대학원 진학 희망자를 모집합니다. 관심 분야와 지금까지의 경험을 간단히 소개해 주세요.',
+          text: 'LLM 평가, 에이전트, 멀티모달 모델, AI 안전성 같은 주제를 대학원에서 깊이 있게 연구하고 싶은 분을 찾습니다. 전공이나 경험이 맞는지 확신이 없어도 편하게 문의해 주세요.',
         },
         {
-          title: '학부 연구인턴',
-          text: '학부생도 연구 인턴을 문의할 수 있습니다. 연구 경험이 있으면 도움이 되지만 필수는 아닙니다. 스스로 찾아서 해본 경험, 탄탄한 프로그래밍 기초, 논문을 꼼꼼히 읽고 직접 확인해 보려는 태도를 눈여겨봅니다.',
+          title: '학부연구생',
+          text: '학부 때 연구를 시작해 보고 싶은 분을 찾습니다. 프로그래밍 기초가 있고, 모르는 것을 스스로 찾아보며, 논문을 끝까지 읽어 보려는 분이면 좋습니다.',
         },
         {
-          title: '공동 연구 및 과제',
-          text: '연구실의 방향과 맞닿아 있는 학계·산업계 파트너와의 공동 연구, 과제 참여, 제안 논의를 환영합니다.',
+          title: '공동 연구',
+          text: '다른 연구실이나 기업에서 보내 주시는 공동 연구, 과제 제안도 환영합니다.',
         },
       ],
-      emailEyebrow: '문의 방법',
-      emailTitle: '첫 메일 쓰기',
-      emailIntro: '정해진 형식은 없습니다. 아래 세 가지만 알려주시면 됩니다.',
-      checklist: [
-        '간단한 자기소개',
-        '어떤 연구를 해보고 싶은지, 왜 관심이 생겼는지',
-        'CV',
-      ],
-      transcriptNote:
-        '성적증명서나 코드 샘플, 시작 가능 시기, 이전 작업 링크도 있으면 함께 보내주세요. 본인 배경이 맞을지 확신이 없어도 편하게 연락 주셔도 됩니다.',
-      disclaimer:
-        '문의가 곧 입학이나 임용을 보장하지는 않습니다. 대학의 공식 입학 요건과 일정은 별도로 적용됩니다.',
-      faqEyebrow: '자주 묻는 질문',
+      apply: '지원 방법',
+      applyIntro:
+        '황예린 교수에게 아래 세 가지를 메일로 보내 주세요. 양식은 따로 없습니다.',
+      checklist: ['짧은 자기소개', '해 보고 싶은 연구와 그 이유', 'CV'],
+      applyNote:
+        '성적증명서나 직접 쓴 코드, 보고서가 있으면 함께 보내 주세요. 언제부터 시작할 수 있는지도 적어 주시면 좋습니다.',
+      admission: '대학원에 입학하려면 메일 문의와 별도로 동국대학교 대학원 입학 전형에 지원해야 합니다.',
       faqTitle: '자주 묻는 질문',
       faq: [
         {
-          question: '연구 주제가 완전히 정해져 있어야 하나요?',
+          question: '연구 경험이 없어도 지원할 수 있나요?',
+          answer: '네. 처음이어도 괜찮습니다. 다만 프로그래밍 기초는 갖추고 있는 편이 좋습니다.',
+        },
+        {
+          question: '연구 주제를 미리 정해야 하나요?',
           answer:
-            '아닙니다. 관심 분야가 구체적이고 그 분야를 실제로 살펴본 흔적이 있다면 첫 문의로는 충분합니다.',
+            '아니요. 어떤 분야에 관심이 있고 지금까지 무엇을 찾아봤는지 알려 주시면 충분합니다.',
         },
         {
-          question: '학부 연구인턴도 연구 경험이 필요한가요?',
-          answer: '아닙니다. 다만 프로그래밍 기초, 주도성, 논문을 꼼꼼히 읽으려는 태도는 중요합니다.',
-        },
-        {
-          question: '공동 연구를 제안해도 되나요?',
-          answer: '네. 함께 풀고 싶은 문제, 기대하는 기여, 예상 일정을 간단히 적어 보내 주세요.',
+          question: '공동 연구는 어떻게 제안하나요?',
+          answer:
+            '함께 풀고 싶은 문제와 기대하는 역할, 예상 일정을 메일로 간단히 알려 주세요.',
         },
       ],
     },
     contact: {
       metaDescription:
-        '동국대학교 LUMI Lab 연락처입니다. 대학원 진학 문의, 공동 연구, 과제 논의는 황예린 교수에게 메일로 연락해 주세요.',
-      kicker: '연락처',
-      title: '연락처',
-      lead: '대학원 진학 문의, 공동 연구, 과제 논의는 황예린 교수에게 메일로 연락해 주세요.',
-      labelEmail: '이메일',
-      labelDepartment: '학부',
-      labelInstitution: '소속',
-      labelAddress: '주소 (영문)',
-      labelAddressKo: '주소',
-      linksHeading: '링크',
-      linksNav: '연락처 및 프로필 링크',
+        '동국대학교 LUMI Lab 연락처입니다. 연구실 지원, 공동 연구, 과제 문의는 황예린 교수에게 메일로 연락해 주세요.',
+      intro: '연구실 지원이나 공동 연구, 과제에 관한 문의는 메일로 보내 주세요.',
+      email: '이메일',
+      affiliation: '소속',
+      address: '주소',
+      addressOther: '영문 주소',
+      links: '링크',
       personalWebsite: '개인 홈페이지',
     },
     notFound: {
-      metaDescription: '요청하신 페이지를 찾을 수 없습니다.',
-      title: '이 페이지는 연구 경로에서 벗어났습니다.',
-      body: '찾으시는 페이지가 없거나 위치가 바뀌었습니다.',
-      cta: 'Back to LUMI',
+      metaDescription: '페이지를 찾을 수 없습니다.',
+      title: '페이지를 찾을 수 없습니다',
+      body: '없는 페이지이거나 주소가 바뀌었습니다.',
+      back: '첫 페이지로 가기',
     },
   },
 } as const;
