@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsList from '../components/NewsList.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Row from '../components/Row.astro';
 import { ui, type Locale } from '../data/i18n';
-import { getNews } from '../utils/content';
+import { getNews, type NewsEntry } from '../utils/content';
 
 interface Props {
   lang: Locale;
@@ -10,45 +12,22 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
-const news = await getNews();
+
+const years = new Map<number, NewsEntry[]>();
+for (const item of await getNews()) {
+  const year = item.data.date.getUTCFullYear();
+  years.set(year, [...(years.get(year) ?? []), item]);
+}
 ---
 
-<BaseLayout
-  title={t.nav.news}
-  description={t.home.metaDescription}
-  lang={lang}
-  path="/news/"
->
-  <section class="section page-intro">
-    <div class="container">
-      <div class="page-intro__inner">
-        <p class="eyebrow">{t.home.newsEyebrow}</p>
-        {/* The nav label is English by design; a page heading is prose. */}
-        <h1 class="page-intro__title">{t.home.newsTitle}</h1>
-      </div>
-    </div>
-  </section>
+<BaseLayout title={t.nav.news} description={t.home.metaDescription} lang={lang} path="/news/">
+  <PageHeader title={t.nav.news} titleLang="en" />
 
-  <section class="section section--tight section--surface">
-    <div class="container">
-      <div class="news-wrapper">
-        <NewsList news={news} headingLevel="h2" lang={lang} />
-      </div>
-    </div>
-  </section>
+  {
+    [...years].map(([year, news]) => (
+      <Row label={String(year)}>
+        <NewsList news={news} lang={lang} />
+      </Row>
+    ))
+  }
 </BaseLayout>
-
-<style>
-  .page-intro__inner {
-    max-width: var(--width-prose);
-  }
-
-  .page-intro__title {
-    margin-top: var(--space-md);
-    word-break: keep-all;
-  }
-
-  .news-wrapper {
-    max-width: var(--width-prose);
-  }
-</style>

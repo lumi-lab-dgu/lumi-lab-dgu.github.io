@@ -1,6 +1,7 @@
 ---
+import Address from '../components/Address.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SocialLinks, { type SocialLink } from '../components/SocialLinks.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { ui, type Locale } from '../data/i18n';
 import { links, site } from '../data/site';
 
@@ -12,28 +13,10 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const isKo = lang === 'ko';
 
-const contactRows = isKo
-  ? [
-      { label: t.contact.labelEmail, value: site.email, href: links.email },
-      { label: t.contact.labelDepartment, value: site.departmentKo, href: links.department },
-      { label: t.contact.labelInstitution, value: site.institutionKo },
-      { label: t.contact.labelAddressKo, value: site.addressKo },
-      { label: t.contact.labelAddress, value: site.address, lang: 'en' },
-    ]
-  : [
-      { label: t.contact.labelEmail, value: site.email, href: links.email },
-      { label: t.contact.labelDepartment, value: site.department, href: links.department },
-      { label: t.contact.labelInstitution, value: site.institution },
-      { label: t.contact.labelAddress, value: site.address },
-      { label: t.contact.labelAddressKo, value: site.addressKo, lang: 'ko' },
-    ];
-
-const contactButtons: SocialLink[] = [
-  { label: t.contact.labelEmail, href: links.email, icon: 'mail' },
-  { label: t.contact.labelDepartment, href: links.department, icon: 'globe' },
-  { label: t.contact.personalWebsite, href: links.piWebsite, icon: 'globe' },
-  { label: 'Google Scholar', href: links.scholar, icon: 'scholar' },
-  { label: 'GitHub', href: links.github, icon: 'github' },
+const profiles = [
+  { label: t.contact.personalWebsite, href: links.piWebsite },
+  { label: 'Google Scholar', href: links.scholar },
+  { label: 'GitHub', href: links.github },
 ];
 ---
 
@@ -43,110 +26,94 @@ const contactButtons: SocialLink[] = [
   lang={lang}
   path="/contact/"
 >
-  <section class="section page-intro">
-    <div class="container">
-      <div class="page-intro__inner">
-        <p class="eyebrow">{t.contact.kicker}</p>
-        <h1 class="page-intro__title">{t.contact.title}</h1>
-        <p class="lead page-intro__lead">{t.contact.lead}</p>
-      </div>
-    </div>
-  </section>
+  <PageHeader title={t.nav.contact} titleLang="en">
+    <p>{t.contact.intro}</p>
+  </PageHeader>
 
-  <section class="section section--tight section--surface">
-    <div class="container">
-      <div class="contact">
-        <dl class="contact__rows">
+  <dl class="container contact">
+    <div class="contact__row">
+      <dt>{t.contact.email}</dt>
+      <dd><a class="contact__mail" href={links.email} lang="en">{site.email}</a></dd>
+    </div>
+    <div class="contact__row">
+      <dt>{t.contact.affiliation}</dt>
+      <dd>
+        {
+          isKo ? (
+            <>
+              {site.institutionKo} <a href={links.department}>{site.departmentKo}</a>
+            </>
+          ) : (
+            <>
+              <a href={links.department}>{site.department}</a>, {site.institution}
+            </>
+          )
+        }
+      </dd>
+    </div>
+    <div class="contact__row">
+      <dt>{t.contact.address}</dt>
+      <dd><Address lang={lang} /></dd>
+    </div>
+    <div class="contact__row">
+      <dt>{t.contact.addressOther}</dt>
+      <dd lang={isKo ? 'en' : 'ko'}><Address lang={isKo ? 'en' : 'ko'} /></dd>
+    </div>
+    <div class="contact__row">
+      <dt>{t.contact.links}</dt>
+      <dd>
+        <ul class="link-row">
           {
-            contactRows.map((row) => (
-              <div class="contact__row">
-                <dt class="contact__label">{row.label}</dt>
-                <dd class="contact__value" lang={row.lang}>
-                  {row.href ? <a href={row.href}>{row.value}</a> : row.value}
-                </dd>
-              </div>
+            profiles.map((profile) => (
+              <li>
+                <a href={profile.href}>{profile.label}</a>
+              </li>
             ))
           }
-        </dl>
-
-        <div class="contact__links">
-          <h2 class="contact__links-heading">{t.contact.linksHeading}</h2>
-          <SocialLinks links={contactButtons} label={t.contact.linksNav} />
-        </div>
-      </div>
+        </ul>
+      </dd>
     </div>
-  </section>
+  </dl>
 </BaseLayout>
 
 <style>
-  .page-intro__inner {
-    max-width: var(--width-prose);
-  }
-
-  .page-intro__title {
-    margin-top: var(--space-md);
-  }
-
-  .page-intro__lead {
-    margin-top: var(--space-lg);
-    word-break: keep-all;
-  }
-
-  .contact {
-    max-width: var(--width-prose);
-  }
-
-  .contact__rows {
-    margin: 0;
-  }
-
   .contact__row {
     display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    gap: var(--space-md);
-    padding-block: var(--space-md);
-    border-bottom: 1px solid var(--color-border);
+    grid-template-columns: var(--width-label) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--color-line);
   }
 
-  .contact__row:first-child {
-    border-top: 1px solid var(--color-border);
+  .contact__row dt {
+    font-weight: 600;
   }
 
-  .contact__label {
-    font-family: var(--font-heading);
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--color-muted);
-  }
-
-  .contact__value {
+  .contact__row dd {
     margin: 0;
-    overflow-wrap: break-word;
   }
 
-  /* Vertical padding on an inline link grows the touch target without
-     affecting the line box, so the layout is unchanged. */
-  .contact__value a {
-    padding-block: 0.25rem;
+  .contact__mail {
+    font-weight: 600;
   }
 
-  .contact__links {
-    margin-top: var(--space-2xl);
+  .contact .link-row {
+    font-size: inherit;
   }
 
-  .contact__links-heading {
-    margin-bottom: var(--space-md);
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted);
+  .contact .link-row a {
+    padding-block: 0;
   }
 
-  @media (max-width: 36rem) {
+  @media (max-width: 40rem) {
     .contact__row {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-2xs);
+      padding-block: 0.8rem;
+    }
+
+    .contact__row dt {
+      font-size: var(--text-sm);
+      color: var(--color-muted);
     }
   }
 </style>
