@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-size="12" fill="#1c1e29">
+  <!-- Family averages computed from Tables 15 to 19 of the paper: accuracy in following the
+       higher-priority instruction, by number of conflicting constraint types (0 to 4). -->
+  <text x="14" y="21" font-size="11.500" fill="#5d6273">Higher-priority instruction followed (%)</text>
+  <g stroke="#e2e3ea">
+    <path d="M38 158.0H230" stroke="#b9bcc9"/>
+    <path d="M38 97.0H230"/>
+    <path d="M38 36.0H230"/>
+  </g>
+  <g font-size="10.500" fill="#5d6273" text-anchor="end">
+    <text x="33" y="161.6">0</text>
+    <text x="33" y="100.6">50</text>
+    <text x="33" y="39.6">100</text>
+  </g>
+  <g font-size="10.500" fill="#5d6273" text-anchor="middle">
+    <text x="44" y="173">0</text>
+    <text x="89" y="173">1</text>
+    <text x="134" y="173">2</text>
+    <text x="179" y="173">3</text>
+    <text x="224" y="173">4</text>
+    <text x="134" y="189" font-size="11.500">Number of conflicts</text>
+  </g>
+  <g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <polyline points="44,52.2 89,65.2 134,64.1 179,63.0 224,62.8" stroke="#8b90a0"/>
+    <polyline points="44,72.1 89,102.1 134,116.3 179,120.9 224,122.9" stroke="#4b40b2"/>
+    <polyline points="44,80.3 89,122.1 134,132.3 179,135.8 224,136.3" stroke="#4b40b2"/>
+    <polyline points="44,88.9 89,123.0 134,135.6 179,140.6 224,143.0" stroke="#4b40b2"/>
+    <polyline points="44,112.7 89,137.4 134,148.0 179,151.3 224,153.0" stroke="#4b40b2"/>
+  </g>
+  <g>
+    <circle cx="44" cy="52.2" r="2.600" fill="#8b90a0" stroke="#ffffff"/>
+    <circle cx="89" cy="65.2" r="2.600" fill="#8b90a0" stroke="#ffffff"/>
+    <circle cx="134" cy="64.1" r="2.600" fill="#8b90a0" stroke="#ffffff"/>
+    <circle cx="179" cy="63.0" r="2.600" fill="#8b90a0" stroke="#ffffff"/>
+    <circle cx="224" cy="62.8" r="2.600" fill="#8b90a0" stroke="#ffffff"/>
+    <circle cx="44" cy="72.1" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="89" cy="102.1" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="134" cy="116.3" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="179" cy="120.9" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="224" cy="122.9" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="44" cy="80.3" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="89" cy="122.1" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="134" cy="132.3" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="179" cy="135.8" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="224" cy="136.3" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="44" cy="88.9" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="89" cy="123.0" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="134" cy="135.6" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="179" cy="140.6" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="224" cy="143.0" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="44" cy="112.7" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="89" cy="137.4" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="134" cy="148.0" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="179" cy="151.3" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+    <circle cx="224" cy="153.0" r="2.600" fill="#4b40b2" stroke="#ffffff"/>
+  </g>
+  <text x="236" y="66.8" fill="#5d6273" font-weight="600">GPT</text>
+  <g fill="#4b40b2" font-weight="600">
+    <text x="236" y="118.9">Claude</text>
+    <text x="236" y="133.4">Qwen</text>
+    <text x="236" y="147.9">Llama</text>
+    <text x="236" y="162.4">Mistral</text>
+  </g>
+</svg>

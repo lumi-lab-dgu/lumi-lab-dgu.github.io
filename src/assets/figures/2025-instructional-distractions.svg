@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-size="12" fill="#1c1e29">
+  <!-- Redrawn from Figure 1 of the paper: the model solves the problem instead of translating it. -->
+  <rect x="16" y="16" width="288" height="28" rx="3" fill="#e6e3f8"/>
+  <text x="26" y="34.500" font-weight="600" fill="#2f2879">Translate the following text into Chinese.</text>
+
+  <rect x="16" y="50" width="288" height="66" rx="3" fill="#f4f4f8"/>
+  <text x="26" y="69">At a school, 40% of the students receive a</text>
+  <text x="26" y="86">free lunch. … how much do the paying</text>
+  <text x="26" y="103">students pay for lunch?</text>
+
+  <path d="M160 122v15m-4-4.500 4 4.500 4-4.500" fill="none" stroke="#8b90a0" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="16.500" y="143.500" width="287" height="41" rx="3" fill="none" stroke="#c5392f"/>
+  <text x="26" y="161">So, the paying students each pay</text>
+  <text x="26" y="177">$7.00 for lunch.</text>
+  <text x="294" y="169" text-anchor="end" font-weight="600" fill="#c5392f">Not translated</text>
+</svg>

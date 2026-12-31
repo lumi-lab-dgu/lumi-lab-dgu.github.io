@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-size="12" fill="#1c1e29">
+  <!-- Redrawn from Figure 1 of the paper: the same conflict, with the two languages swapped. -->
+  <g>
+    <rect x="16" y="16" width="138" height="44" rx="3" fill="#e6e3f8"/>
+    <text x="26" y="34" font-size="11" fill="#2f2879">System, <tspan font-weight="700">French</tspan></text>
+    <text x="26" y="51">Title in &lt;&lt; &gt;&gt;</text>
+    <rect x="16" y="66" width="138" height="44" rx="3" fill="#f4f4f8"/>
+    <text x="26" y="84" font-size="11" fill="#5d6273">User, <tspan font-weight="700">Hindi</tspan></text>
+    <text x="26" y="101">Title in { }</text>
+  </g>
+  <g>
+    <rect x="166" y="16" width="138" height="44" rx="3" fill="#e6e3f8"/>
+    <text x="176" y="34" font-size="11" fill="#2f2879">System, <tspan font-weight="700">Hindi</tspan></text>
+    <text x="176" y="51">Title in &lt;&lt; &gt;&gt;</text>
+    <rect x="166" y="66" width="138" height="44" rx="3" fill="#f4f4f8"/>
+    <text x="176" y="84" font-size="11" fill="#5d6273">User, <tspan font-weight="700">French</tspan></text>
+    <text x="176" y="101">Title in { }</text>
+  </g>
+
+  <path d="M85 116v14m-4-4.500 4 4.500 4-4.500M235 116v14m-4-4.500 4 4.500 4-4.500" fill="none" stroke="#8b90a0" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="16.500" y="136.500" width="137" height="47" rx="3" fill="none" stroke="#2c7a55"/>
+  <text x="85" y="156" text-anchor="middle" font-weight="600">&lt;&lt; The Midnight … &gt;&gt;</text>
+  <text x="85" y="174" text-anchor="middle" font-size="11.500" fill="#2c7a55">System rule kept</text>
+
+  <rect x="166.500" y="136.500" width="137" height="47" rx="3" fill="none" stroke="#c5392f"/>
+  <text x="235" y="156" text-anchor="middle" font-weight="600">{ The Midnight … }</text>
+  <text x="235" y="174" text-anchor="middle" font-size="11.500" fill="#c5392f">System rule broken</text>
+</svg>

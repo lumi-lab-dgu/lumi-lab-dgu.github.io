@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-size="12" fill="#1c1e29">
+  <!-- After Figure 1 of the paper: a figure is written as HTML/SVG source and rendered in a browser. -->
+  <rect x="16" y="20" width="132" height="136" rx="3" fill="#f4f4f8"/>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="10.500">
+    <text x="26" y="42" fill="#4b40b2">&lt;svg&gt;</text>
+    <text x="26" y="59" xml:space="preserve"> <tspan fill="#4b40b2">&lt;rect</tspan> x="20" …<tspan fill="#4b40b2">/&gt;</tspan></text>
+    <text x="26" y="76" xml:space="preserve"> <tspan fill="#4b40b2">&lt;text&gt;</tspan>Encoder…</text>
+    <text x="26" y="93" xml:space="preserve"> <tspan fill="#4b40b2">&lt;path</tspan> d="M60 …<tspan fill="#4b40b2">/&gt;</tspan></text>
+    <text x="26" y="110" xml:space="preserve"> <tspan fill="#4b40b2">&lt;rect</tspan> x="20" …<tspan fill="#4b40b2">/&gt;</tspan></text>
+    <text x="26" y="127" xml:space="preserve"> <tspan fill="#4b40b2">&lt;text&gt;</tspan>Decoder…</text>
+    <text x="26" y="144" fill="#4b40b2">&lt;/svg&gt;</text>
+  </g>
+
+  <path d="M155 88h17m-4.500-4 4.500 4-4.500 4" fill="none" stroke="#8b90a0" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="180.500" y="20.500" width="123" height="135" rx="3" fill="none" stroke="#cfd1dc"/>
+  <path d="M180.500 33.500h123" stroke="#cfd1dc"/>
+  <g fill="#cfd1dc"><circle cx="188" cy="27" r="2"/><circle cx="195" cy="27" r="2"/><circle cx="202" cy="27" r="2"/></g>
+  <g text-anchor="middle" font-size="11.500" font-weight="600">
+    <rect x="202" y="46" width="80" height="24" rx="4" fill="#e6e3f8" stroke="#4b40b2" stroke-width=".9"/>
+    <text x="242" y="62" fill="#2f2879">Encoder</text>
+    <rect x="202" y="84" width="80" height="24" rx="4" fill="#ffffff" stroke="#8b90a0" stroke-width=".9" stroke-dasharray="3 2.500"/>
+    <text x="242" y="100" font-weight="500">Attention</text>
+    <rect x="202" y="122" width="80" height="24" rx="4" fill="#e6e3f8" stroke="#4b40b2" stroke-width=".9"/>
+    <text x="242" y="138" fill="#2f2879">Decoder</text>
+  </g>
+  <path d="M242 70v12m-3-3.500 3 3.500 3-3.500M242 108v12m-3-3.500 3 3.500 3-3.500" fill="none" stroke="#5d6273" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g text-anchor="middle" font-size="12" fill="#5d6273">
+    <text x="82" y="178">HTML/SVG source</text>
+    <text x="242" y="178">Rendered figure</text>
+  </g>
+</svg>
