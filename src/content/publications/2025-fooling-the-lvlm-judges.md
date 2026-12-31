@@ -17,7 +17,7 @@ areas:
   - trustworthy-evaluation
   - multimodal-and-feedback
 selected: true
-showOnHome: true
+showOnHome: false
 labEra: pre-lumi
 order: 1
 ---
