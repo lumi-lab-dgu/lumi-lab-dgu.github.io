@@ -7,19 +7,6 @@ export type PersonEntry = CollectionEntry<'people'>;
 export type PublicationEntry = CollectionEntry<'publications'>;
 export type NewsEntry = CollectionEntry<'news'>;
 
-/** Visible projects, ordered by `order` then title. */
-export async function getProjects(): Promise<ProjectEntry[]> {
-  const entries = await getCollection('projects', ({ data }) => data.visible);
-  return entries.sort(
-    (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
-  );
-}
-
-/** Visible, featured projects — the home-page "Ongoing Projects" cards. */
-export async function getFeaturedProjects(): Promise<ProjectEntry[]> {
-  return (await getProjects()).filter(({ data }) => data.featured);
-}
-
 /**
  * A project with its text resolved for one language.
  *
@@ -33,45 +20,33 @@ export interface LocalizedProject {
   tags: string[];
   externalUrl?: string;
   title: string;
-  shortTitle?: string;
-  summary: string;
   Content: AstroComponentFactory;
 }
 
-async function localizeProject(
-  entry: ProjectEntry,
-  locale: Locale,
-): Promise<LocalizedProject> {
-  const translation =
-    locale === 'ko' ? await getEntry('projectsKo', entry.id) : undefined;
-  const source = translation ?? entry;
-  const { Content } = await render(source);
-
-  return {
-    id: entry.id,
-    anchor: entry.data.anchor ?? entry.id,
-    status: entry.data.status,
-    tags: entry.data.tags,
-    externalUrl: entry.data.externalUrl,
-    title: translation?.data.title ?? entry.data.title,
-    shortTitle: translation?.data.shortTitle ?? entry.data.shortTitle,
-    summary: translation?.data.summary ?? entry.data.summary,
-    Content,
-  };
-}
-
-/** Visible projects with text in `locale`, ordered as the English entries are. */
+/** Visible projects with text in `locale`, ordered by `order` then title. */
 export async function getLocalizedProjects(locale: Locale): Promise<LocalizedProject[]> {
-  const entries = await getProjects();
-  return Promise.all(entries.map((entry) => localizeProject(entry, locale)));
-}
+  const entries = await getCollection('projects', ({ data }) => data.visible);
+  entries.sort(
+    (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+  );
 
-/** Featured projects with text in `locale` — the home-page cards. */
-export async function getLocalizedFeaturedProjects(
-  locale: Locale,
-): Promise<LocalizedProject[]> {
-  const entries = await getFeaturedProjects();
-  return Promise.all(entries.map((entry) => localizeProject(entry, locale)));
+  return Promise.all(
+    entries.map(async (entry) => {
+      const translation =
+        locale === 'ko' ? await getEntry('projectsKo', entry.id) : undefined;
+      const { Content } = await render(translation ?? entry);
+
+      return {
+        id: entry.id,
+        anchor: entry.data.anchor ?? entry.id,
+        status: entry.data.status,
+        tags: entry.data.tags,
+        externalUrl: entry.data.externalUrl,
+        title: translation?.data.title ?? entry.data.title,
+        Content,
+      };
+    }),
+  );
 }
 
 /** Visible people, PI first, then by `order`. */
@@ -83,6 +58,27 @@ export async function getPeople(): Promise<PersonEntry[]> {
       a.data.order - b.data.order ||
       a.data.name.localeCompare(b.data.name),
   );
+}
+
+export interface PeopleGroup {
+  role: string;
+  roleKo?: string;
+  members: PersonEntry[];
+}
+
+/** Members grouped by role, in the order the roles first appear. */
+export function groupPeopleByRole(people: PersonEntry[]): PeopleGroup[] {
+  const groups = new Map<string, PeopleGroup>();
+  for (const person of people) {
+    const { role, roleKo } = person.data;
+    const group = groups.get(role);
+    if (group) {
+      group.members.push(person);
+    } else {
+      groups.set(role, { role, roleKo, members: [person] });
+    }
+  }
+  return [...groups.values()];
 }
 
 /** All publications, newest year first, then by `order`. */
