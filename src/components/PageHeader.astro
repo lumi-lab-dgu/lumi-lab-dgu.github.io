@@ -1,0 +1,32 @@
+---
+/** Page title with an optional short introduction below it. */
+
+interface Props {
+  title: string;
+  /** Set when the title is English on a Korean page. */
+  titleLang?: string;
+}
+
+const { title, titleLang } = Astro.props;
+---
+
+<div class="container page-header">
+  <h1 lang={titleLang}>{title}</h1>
+  <div class="page-header__intro"><slot /></div>
+</div>
+
+<style>
+  .page-header {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+    padding-bottom: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  }
+
+  .page-header__intro {
+    max-width: 44rem;
+    margin-top: 0.75rem;
+  }
+
+  .page-header__intro:empty {
+    display: none;
+  }
+</style>
