@@ -10,9 +10,11 @@ authors:
 venue: ACL 2025
 year: 2025
 description: >-
-  A study of inputs that resemble instructions and divert models from the
-  user's intended task.
+  When the input text itself looks like an instruction, models often respond
+  to it instead of doing the task they were given.
 paperUrl: https://aclanthology.org/2025.acl-long.957/
+areas:
+  - instructions-and-agents
 selected: true
 showOnHome: true
 labEra: pre-lumi

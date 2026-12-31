@@ -1,0 +1,27 @@
+---
+import { type Locale } from '../data/i18n';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const words = (lang === 'ko' ? site.addressKo : site.address).split(' ');
+---
+
+{/* Names with a hyphen, such as "1-gil", stay on one line on narrow screens. */}
+{
+  words.map((word, i) => (
+    <>
+      {i > 0 && ' '}
+      {word.includes('-') ? <span class="whole">{word}</span> : word}
+    </>
+  ))
+}
+
+<style>
+  .whole {
+    white-space: nowrap;
+  }
+</style>

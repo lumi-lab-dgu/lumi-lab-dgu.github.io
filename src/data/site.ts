@@ -2,13 +2,16 @@
  * Single source of truth for lab-wide metadata.
  *
  * Anything that appears in more than one place on the site lives here so it can
- * be corrected once. Page copy that only appears once stays in its page file.
+ * be corrected once. Wording lives in i18n.ts and research.ts.
  */
 
+/** Room, building and street of the lab, in English. */
+const street = 'Room 7132, New Engineering Building, 30, Pildong-ro 1-gil';
+
 export const site = {
-  /** Compact brand mark used in the header, footer and page titles. */
+  /** Shown in the header, the footer and page titles. */
   labName: 'LUMI Lab',
-  /** Wordmark on its own, without the word "Lab". */
+  /** The acronym on its own, without the word "Lab". */
   labShortName: 'LUMI',
   /** Official full name. Do not paraphrase or re-expand the acronym. */
   labFullName: 'Language Understanding and Machine Intelligence Lab',
@@ -19,32 +22,26 @@ export const site = {
   institutionKo: '동국대학교',
   department: 'Department of Computer Science and Artificial Intelligence',
   departmentKo: '컴퓨터AI학부',
-  location: 'Seoul, Republic of Korea',
 
   piName: 'Yerin Hwang',
   piNameKo: '황예린',
-  /**
-   * Change this one value when the appointment status changes, e.g.
-   * 'Incoming Assistant Professor · starting September 2026'
-   */
+  /** Job title in the page metadata read by search engines. */
   piTitle: 'Assistant Professor',
-  /** Korean job title, shown alongside the English one. */
-  piTitleKo: '조교수',
 
   email: 'yerinhwang@dongguk.edu',
 
-  address: '30, Pildong-ro 1-gil, Jung-gu, Seoul 04620, Republic of Korea',
-  addressKo: '서울특별시 중구 필동로 1길 30, 동국대학교',
+  street,
+  address: `${street}, Jung-gu, Seoul 04620, Republic of Korea`,
+  addressKo: '서울특별시 중구 필동로 1길 30, 동국대학교 신공학관 7132호',
 
   /** Screen-reader label for the logo link. */
   srLabel:
-    'LUMI Lab — Language Understanding and Machine Intelligence Lab at Dongguk University',
+    'LUMI Lab, Language Understanding and Machine Intelligence Lab at Dongguk University',
 
-  defaultTitle:
-    'LUMI Lab | Language Understanding and Machine Intelligence at Dongguk University',
+  /** Browser-tab title of the home page; other pages use the template. */
+  defaultTitle: 'LUMI Lab | Language Understanding and Machine Intelligence at Dongguk University',
+  defaultTitleKo: 'LUMI Lab | 동국대학교 자연어처리 연구실',
   titleTemplate: '%s | LUMI Lab',
-  defaultDescription:
-    'LUMI Lab—Language Understanding and Machine Intelligence—at Dongguk University studies trustworthy language and multimodal models, reliable AI agents, evaluation, instruction following, and feedback.',
 
   /** Path (relative to /public) of the Open Graph image. */
   ogImage: '/og/lumi-og.png',
@@ -61,22 +58,4 @@ export const links = {
   scholar: 'https://scholar.google.com/citations?user=uYUNTrkAAAAJ',
   openreview: 'https://openreview.net/profile?id=~Yerin_Hwang1',
   department: 'https://cs.dongguk.edu/',
-  previousLab: 'https://milab.snu.ac.kr/',
 } as const;
-
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
-/** Navigation shown on every page. `News` is appended only when news exists. */
-export const baseNav: readonly NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Research', href: '/research/' },
-  { label: 'People', href: '/people/' },
-  { label: 'Publications', href: '/publications/' },
-  { label: 'Join', href: '/join/' },
-  { label: 'Contact', href: '/contact/' },
-] as const;
-
-export const newsNavItem: NavItem = { label: 'News', href: '/news/' };

@@ -10,13 +10,6 @@ import { site } from '../data/site';
  * words. Screen readers still read one continuous phrase.
  */
 
-interface Props {
-  /** Rendered size. `lg` is the hero; `sm` suits denser placements. */
-  size?: 'lg' | 'sm';
-}
-
-const { size = 'lg' } = Astro.props;
-
 const acronym = site.labShortName;
 
 let next = 0;
@@ -29,7 +22,7 @@ const words = site.labExpansion.split(' ').map((word) => {
 });
 ---
 
-<p class:list={['acronym', `acronym--${size}`]} lang="en">
+<p class="acronym" lang="en">
   {
     words.map((word, index) => (
       <>
@@ -49,22 +42,13 @@ const words = site.labExpansion.split(' ').map((word) => {
 
 <style>
   .acronym {
-    font-family: var(--font-heading);
-    font-weight: 500;
-    color: var(--color-muted-strong);
-    letter-spacing: 0.005em;
-  }
-
-  .acronym--lg {
-    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
-  }
-
-  .acronym--sm {
-    font-size: var(--text-sm);
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--color-muted);
   }
 
   .acronym__initial {
     font-weight: 800;
-    color: var(--color-primary-dark);
+    color: var(--color-primary);
   }
 </style>

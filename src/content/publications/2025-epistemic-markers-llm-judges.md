@@ -8,14 +8,16 @@ authors:
   - Yongil Kim
   - Joonsuk Park
   - Kyomin Jung
-venue: NAACL 2025 · Oral
+venue: NAACL 2025 (Oral)
 year: 2025
 description: >-
-  An evaluation of whether uncertainty expressions systematically influence LLM
-  judges.
+  LLM judges mark down answers that express uncertainty, even when the answers
+  are correct.
 paperUrl: https://aclanthology.org/2025.naacl-long.452/
+areas:
+  - trustworthy-evaluation
 selected: true
-showOnHome: false
+showOnHome: true
 labEra: pre-lumi
 order: 4
 ---

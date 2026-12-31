@@ -1,108 +1,68 @@
 ---
-import Icon from './Icon.astro';
 import { defaultLocale, type Locale } from '../data/i18n';
 import type { NewsEntry } from '../utils/content';
 
 interface Props {
   news: NewsEntry[];
-  headingLevel?: 'h2' | 'h3' | 'h4';
   lang?: Locale;
 }
 
-const { news, headingLevel: Heading = 'h3', lang = defaultLocale } = Astro.props;
+const { news, lang = defaultLocale } = Astro.props;
 
-const dateFormatter = new Intl.DateTimeFormat(lang === 'ko' ? 'ko-KR' : 'en-GB', {
-  day: 'numeric',
+/** "Sep 2026" in English, "2026.09" in Korean. */
+const englishMonth = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   year: 'numeric',
   timeZone: 'UTC',
 });
+
+const formatDate = (date: Date) =>
+  lang === 'ko' ? date.toISOString().slice(0, 7).replace('-', '.') : englishMonth.format(date);
 ---
 
-<ol class="news-list">
+<ol class="news">
   {
-    news.map((item) => (
-      <li class="news-item">
-        {/* The date follows the page language; the item itself is English. */}
-        <time class="news-item__date" datetime={item.data.date.toISOString().slice(0, 10)}>
-          {dateFormatter.format(item.data.date)}
+    news.map(({ data }) => (
+      <li class="news__item">
+        <time class="news__date" datetime={data.date.toISOString().slice(0, 10)}>
+          {formatDate(data.date)}
         </time>
-        <div class="news-item__body">
-          <Heading class="news-item__title" lang="en">
-            {item.data.url ? (
-              <a class="news-item__link" href={item.data.url}>
-                {item.data.title}
-                <Icon name="arrow-up-right" size={14} />
-              </a>
-            ) : (
-              item.data.title
-            )}
-          </Heading>
-          {item.data.summary && (
-            <p class="news-item__summary" lang="en">
-              {item.data.summary}
-            </p>
-          )}
-        </div>
+        {/* News items are written in English in both versions. */}
+        <p lang="en">
+          {data.url ? <a href={data.url}>{data.title}</a> : data.title}{' '}
+          {data.summary && <span class="news__summary">{data.summary}</span>}
+        </p>
       </li>
     ))
   }
 </ol>
 
 <style>
-  .news-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .news-item {
+  .news__item {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: var(--space-md);
-    padding-block: var(--space-md);
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
   }
 
-  .news-item + .news-item {
-    border-top: 1px solid var(--color-border);
+  .news__item + .news__item {
+    margin-top: 0.65rem;
   }
 
-  .news-item__date {
-    font-family: var(--font-heading);
+  .news__date {
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     color: var(--color-muted);
-    padding-top: 0.1rem;
   }
 
-  .news-item__title {
-    font-size: 1.0625rem;
-    line-height: 1.4;
-  }
-
-  .news-item__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .news-item__link:hover {
-    color: var(--color-primary-dark);
-    text-decoration: underline;
-  }
-
-  .news-item__summary {
-    margin-top: var(--space-2xs);
+  .news__summary {
     font-size: var(--text-sm);
-    color: var(--color-muted-strong);
+    color: var(--color-muted);
   }
 
-  @media (max-width: 36rem) {
-    .news-item {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-2xs);
+  @media (max-width: 40rem) {
+    .news__summary {
+      display: block;
     }
   }
 </style>

@@ -4,13 +4,13 @@ import Header from '../components/Header.astro';
 import Seo from '../components/Seo.astro';
 import { htmlLang, ui, type Locale } from '../data/i18n';
 import { withBase } from '../utils/paths';
+import '../fonts/pretendard/pretendard.css';
 import '../styles/global.css';
 
-// The latin subsets render all visible headings and body copy, so they are
-// preloaded rather than waiting to be discovered inside the stylesheet.
-// `?url` keeps the hashed, base-path-aware filename Vite emits.
-import interLatin from '../fonts/inter-latin.woff2?url';
-import manropeLatin from '../fonts/manrope-latin.woff2?url';
+// This subset holds the Latin letters, digits and the most frequent Korean
+// syllables, so every page needs it. `?url` keeps the hashed, base-path-aware
+// file name Vite emits.
+import coreFont from '../fonts/pretendard/PretendardVariable.subset.91.woff2?url';
 
 interface Props {
   title: string;
@@ -19,9 +19,11 @@ interface Props {
   /** Locale-less path of the current page, e.g. "/research/". */
   path: string;
   isHome?: boolean;
+  /** Set on the error page to keep it out of search engines. */
+  noindex?: boolean;
 }
 
-const { title, description, lang, path, isHome = false } = Astro.props;
+const { title, description, lang, path, isHome = false, noindex = false } = Astro.props;
 const t = ui[lang];
 ---
 
@@ -32,10 +34,16 @@ const t = ui[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
-    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={coreFont} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
-    <Seo title={title} description={description} lang={lang} path={path} isHome={isHome} />
+    <Seo
+      title={title}
+      description={description}
+      lang={lang}
+      path={path}
+      isHome={isHome}
+      noindex={noindex}
+    />
   </head>
   <body>
     <a class="skip-link" href="#main">{t.common.skipToContent}</a>

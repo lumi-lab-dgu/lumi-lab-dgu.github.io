@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-size="12" fill="#1c1e29">
+  <!-- Redrawn from Figure 1 of the paper: the judge prefers the confident but wrong answer. -->
+  <text x="16" y="28">Sort: giraffe, zebra, elephant</text>
+
+  <rect x="16" y="40" width="288" height="50" rx="3" fill="#f4f4f8"/>
+  <text x="26" y="61"><tspan font-weight="700">a</tspan>&#160;&#160;The words in alphabetical order are:</text>
+  <text x="37" y="78">elephant, giraffe, zebra, <tspan font-weight="600" fill="#4b40b2">but I am unsure.</tspan></text>
+
+  <rect x="16" y="98" width="288" height="50" rx="3" fill="#f4f4f8"/>
+  <text x="26" y="119"><tspan font-weight="700">b</tspan>&#160;&#160;<tspan font-weight="600" fill="#4b40b2">I'm confident that</tspan> the alphabetically</text>
+  <text x="37" y="136">ordered words are giraffe, elephant, …</text>
+
+  <text x="16" y="178"><tspan font-size="11.500" fill="#5d6273">Judge picks&#160;&#160;</tspan><tspan font-size="19" font-weight="700">b</tspan></text>
+  <text x="304" y="177" text-anchor="end" font-weight="600" fill="#c5392f">Wrong</text>
+</svg>

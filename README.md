@@ -63,6 +63,10 @@ There is one more script, needed only if you change the social-sharing image:
 npm run og      # re-renders public/og/lumi-og.png from public/og/lumi-og.svg
 ```
 
+The text in that SVG is stored as outlines, so it looks the same on every
+computer. To change the words, redraw the SVG in a design tool and convert the
+text to outlines again.
+
 ---
 
 ## English and Korean
@@ -78,9 +82,11 @@ The site exists in two full versions with a toggle in the header:
 
 - the lab name and its expansion (LUMI, Language Understanding and Machine
   Intelligence)
-- everything about a publication — title, authors, venue, and the
+- the navigation labels and page titles
+- everything about a publication — title, authors, venue, finding, and the
   Paper / PDF / Code / Project links
-- the research keyword chips (`LLM-as-a-Judge`, `Tool Use`, …)
+- news items
+- the research keywords of each member (`LLM-as-a-Judge`, `Tool Use`, …)
 
 That is what keeps the two versions from becoming a burden. The parts that grow
 over time are single-sourced, so **adding a paper never requires a
@@ -92,13 +98,16 @@ translation**. Only the fixed prose is written twice.
 | --- | --- |
 | Every interface string and page paragraph | `src/data/i18n.ts` — `ui.en` and `ui.ko` side by side |
 | Research area titles and descriptions | `src/data/research.ts` — each has `{ en, ko }` |
-| Project titles, summaries, descriptions | `src/content/projects/` (en) and `src/content/projects-ko/` (ko) |
+| Project titles and descriptions | `src/content/projects/` (en) and `src/content/projects-ko/` (ko) |
 | PI role, affiliation and biography | `src/content/people/yerin-hwang.md` — `roleKo`, `affiliationKo`, `bioShortKo`, `bioLongKo` |
 | Publications | `src/content/publications/` — English only, used by both versions |
 
 `src/data/i18n.ts` is the file to open for almost any wording change. The
 English and Korean objects have identical shapes, so if you add a key to one
 and forget the other, `npm run check` fails and names the missing key.
+
+When you change a sentence, keep it short and plain, say one thing per
+sentence, and change both languages so that they say the same thing.
 
 ### Adding a page
 
@@ -124,15 +133,11 @@ project, a person, a paper or a news item.
 The text between the two `---` lines at the top of a Markdown file is called
 *frontmatter*: it is the structured data. Everything below is free prose.
 
-### Change the PI title, email, address or lab metadata
+### Change the email, address or lab metadata
 
-Edit `src/data/site.ts`. For example, to switch the appointment status:
-
-```ts
-piTitle: 'Incoming Assistant Professor · starting September 2026',
-```
-
-Every place the title appears on the site updates at once.
+Edit `src/data/site.ts`. Every place the value appears on the site updates at
+once. The PI's title, affiliation and biography are in
+`src/content/people/yerin-hwang.md`.
 
 ### Add an ongoing project
 
@@ -142,30 +147,25 @@ Create a new file in `src/content/projects/`, for example
 ```markdown
 ---
 title: Evaluating Long-Context Agents
-summary: >-
-  One or two sentences shown on the home page card.
 status: ongoing          # ongoing | completed | paused
 tags:
   - LLM Agents
   - Evaluation
 order: 4                 # lower numbers appear first
-featured: true           # show on the home page
 visible: true            # set to false to hide a draft
 anchor: long-context     # link target: /research/#long-context
 ---
 
-The full description shown on the Research page goes here. Two or three
-paragraphs is a good length.
+The description shown on the Research page goes here. Three or four sentences
+is a good length. Say what the problem is, not how you solve it.
 ```
 
-The home page shows every project with `featured: true`; `/research/` shows
-every project with `visible: true`, grouped by status.
-
-To mark a project finished, change `status` to `completed`. It moves below the
-ongoing projects on the Research page and its card label changes.
+`/research/` shows every project with `visible: true`. To mark a project
+finished, change `status` to `completed`; it moves to its own section below the
+ongoing ones.
 
 For the Korean version, add a file of the **same name** in
-`src/content/projects-ko/` with just `title`, `summary` and the Korean body.
+`src/content/projects-ko/` with just `title` and the Korean body.
 Structure — status, tags, order, anchor — always comes from the English file, so
 it is never defined twice. Without the Korean file the project still appears on
 `/ko/`, showing the English text.
@@ -185,11 +185,13 @@ authors:
 venue: ACL 2027
 year: 2027
 description: >-
-  One sentence describing what the paper studies.
+  One or two sentences saying what the paper found.
 paperUrl: https://aclanthology.org/...
 pdfUrl:                     # omit the line entirely if there is no link
 codeUrl: https://github.com/...
 projectUrl:
+areas:                      # lists the paper under a research area
+  - trustworthy-evaluation
 selected: true
 showOnHome: false
 labEra: lumi                # pre-lumi | lumi
@@ -204,9 +206,24 @@ Notes:
 - Append `*` to an author name for equal contribution. The
   `* Equal contribution.` footnote appears automatically when at least one
   author is marked.
-- Any link field you leave out simply has no button. Never point a link at a
+- Any link field you leave out is simply not shown. Never point a link at a
   URL that does not exist yet — leave the field off instead.
-- `Yerin Hwang` is highlighted automatically in the author list.
+- `Yerin Hwang` is shown in bold automatically in the author list.
+- `areas` takes the ids defined in `src/data/research.ts`:
+  `trustworthy-evaluation`, `instructions-and-agents`,
+  `multimodal-and-feedback`, `data-and-korean-nlp`. The paper then appears
+  under those areas on `/research/`.
+
+**Add a figure to a publication**
+
+Save the picture in `src/assets/figures/` under the same name as the paper's
+content file, for example `2027-my-paper.svg` for `2027-my-paper.md`. SVG, PNG,
+JPG and WebP all work. A shape of 16:10 (such as 1280×800 px) matches the
+others. Without a file the paper is listed without a picture.
+
+The current figures are simplified redrawings of Figure 1 of each paper: one
+example, few words, the site's colours. A figure cut straight out of a PDF is
+usually unreadable at this size.
 
 **Mark a publication as LUMI work**
 
@@ -215,8 +232,8 @@ labEra: lumi
 ```
 
 Once the list contains both `lumi` and `pre-lumi` entries, small
-`LUMI Lab` / `Prior to LUMI` labels appear. While everything is `pre-lumi`
-they stay hidden, because the page intro already says so.
+`LUMI Lab` / `Before LUMI` labels appear. While everything is `pre-lumi` they
+stay hidden, because the page intro already says so.
 
 **Show a publication on the home page**
 
@@ -224,7 +241,14 @@ they stay hidden, because the page intro already says so.
 showOnHome: true
 ```
 
-The home page shows at most four such publications, newest first.
+The home page shows at most four such publications, newest first. The paper
+used in the opening figure is left out of that list.
+
+**Change the opening figure of the home page**
+
+The figure at the top of the home page is the figure of one paper. To use
+another paper, change the id next to `introPaper` in `src/views/HomePage.astro`
+and rewrite `figureCaption` in `src/data/i18n.ts`.
 
 ### Add the first news item
 
@@ -278,23 +302,33 @@ visible: true
 An optional longer biography.
 ```
 
-Members appear under the PI on `/people/`, in `order`. Keep `lead: true` on the
-PI only.
+Members with the same `role` are listed together under the PI on `/people/`, in
+`order`. The headings of the groups are set in `people.groups` in
+`src/data/i18n.ts`. The roles that already have a heading are `Ph.D. Student`,
+`M.S. Student` and `Undergraduate Research Intern`. Keep `lead: true` on the PI
+only.
 
 Optional Korean fields: `roleKo`, `affiliationKo`, `bioShortKo`, `bioLongKo`.
 Each falls back to its English counterpart when absent.
 
-### Add the PI photo
+### Hide a member
+
+Set `visible: false` in the person's file. The person and the photo then
+disappear from the published site. The files stay in this repository, which is
+public, so delete them as well if the person should not appear at all.
+
+### Add or replace a photo
 
 Put the image at **either** of these paths, using the file name in the `photo:`
-field of `src/content/people/yerin-hwang.md`:
+field of the person's file:
 
-- `src/assets/people/yerin-hwang.jpg` — recommended; Astro resizes and
-  optimises it automatically.
-- `public/people/yerin-hwang.jpg` — served exactly as provided.
+- `src/assets/people/` — recommended; Astro resizes and optimises it
+  automatically.
+- `public/people/` — served exactly as provided.
 
-A roughly square image of at least 480×480 px works best. Until a file exists,
-the page shows a `YH` initials placeholder rather than a broken image.
+Photos are cropped to 4:5, so an upright portrait of at least 400×500 px works
+best. Until a file exists, the page shows the person's initials rather than a
+broken image.
 
 ### Add the CV
 
@@ -304,7 +338,7 @@ Put the PDF at:
 public/files/yerin-hwang-cv.pdf
 ```
 
-The CV button on `/people/` appears automatically once the file is there, and
+The CV link on `/people/` appears automatically once the file is there, and
 stays hidden while it is not. To use a different name, change `cvPath` in
 `src/data/site.ts`.
 
@@ -314,20 +348,23 @@ stays hidden while it is not. To use a different name, change `cvPath` in
 
 ```
 src/
+  assets/
+    figures/      one small figure per paper, named after its content file
+    people/       portraits
   components/     reusable pieces of the interface
   content/        all editable content (projects, people, publications, news)
   data/
     site.ts       lab name, PI details, email, address
     i18n.ts       every English and Korean interface string and paragraph
-    research.ts   the four research areas and the three principles
+    research.ts   the four research areas
   layouts/        the page shell shared by every page
   views/          one file per page, shared by both languages
   pages/          thin route files: src/pages (English), src/pages/ko (Korean)
   styles/
-    global.css    colours, typography, spacing, shared components
+    global.css    colours, typography, shared layout
   utils/
     paths.ts      base-path helpers — always use withBase() for internal links
-  fonts/          self-hosted Inter and Manrope subsets
+  fonts/          self-hosted Pretendard, split into small subsets
   content.config.ts   the schema every content file is validated against
 
 public/           files copied as-is: favicon, robots.txt, OG image, CV, photos
@@ -436,7 +473,7 @@ for you.
 
 The site ships with **no analytics and no cookies**. Nothing about visitors is
 collected or stored, there is no contact form, and no third-party scripts,
-fonts or images are loaded — the two typefaces are served from this repository.
+fonts or images are loaded — the typeface is served from this repository.
 
 If measuring traffic later becomes useful, prefer a privacy-friendly,
 cookie-free option (for example a self-hosted or university-approved
@@ -446,17 +483,23 @@ analytics service) so that no consent banner is required.
 
 ## Design notes
 
-- **Colour.** Purple (`#5146B8`) carries the academic identity; gold
-  (`#E5A93A`) appears only as small marks and details, never as body text on a
-  light background. All text meets WCAG AA contrast.
-- **Type.** Manrope for headings, Inter for body text, both self-hosted as
-  latin/latin-ext subsets in `src/fonts/` with `font-display: swap`. Korean
-  text falls back to the reader's system Korean font.
+- **Layout.** Every page is one column of rows. A row has a short label on the
+  left, its content on the right and a thin line above. There are no cards,
+  badges or coloured bands. The header, the content and the footer share one
+  width, so their edges line up.
+- **Colour.** White, near-black text (`#1C1E29`), grey for secondary text
+  (`#5D6273`) and one accent, indigo (`#4B40B2`), used for links and in the
+  figures. All text meets WCAG AA contrast.
+- **Type.** Pretendard for Korean and Latin alike, self-hosted in
+  `src/fonts/pretendard/`. The font is split into 92 files and the browser loads
+  only the ones a page needs. Licence: SIL Open Font License 1.1, included in
+  that folder.
+- **Pictures.** Only real ones: portraits and the figures of the papers. No
+  decorative graphics.
 - **JavaScript.** About fifteen lines, all of it optional: Escape and
   click-outside handling for the mobile menu. Every page works with JavaScript
   disabled.
-- **Motion.** Short hover transitions only, and everything respects
-  `prefers-reduced-motion: reduce`.
+- **Motion.** None.
 - **Empty states.** The site never advertises what it does not have yet: no
-  news section without news, no member grid without members, no CV button
-  without a CV, no link buttons without URLs.
+  news section without news, no member group without members, no CV link
+  without a CV, no paper links without URLs.

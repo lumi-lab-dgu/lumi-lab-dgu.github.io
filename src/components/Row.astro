@@ -1,0 +1,83 @@
+---
+/**
+ * One block of a page: a short label on the left, its content on the right,
+ * and a thin line above. On narrow screens the label moves on top.
+ */
+
+interface Props {
+  label: string;
+  id?: string;
+  /** Set when the label is English on a Korean page. */
+  labelLang?: string;
+  /** Optional link shown under the label, e.g. "All news". */
+  more?: { label: string; href: string };
+}
+
+const { label, id, labelLang, more } = Astro.props;
+---
+
+<section class="row container" id={id}>
+  <div class="row__inner">
+    <div class="row__head">
+      <h2 class="row__label" lang={labelLang}>{label}</h2>
+      {
+        more && (
+          <a class="row__more" href={more.href} lang="en">
+            {more.label}
+          </a>
+        )
+      }
+    </div>
+    <div class="row__body">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .row__inner {
+    display: grid;
+    grid-template-columns: var(--width-label) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .row__label {
+    line-height: 1.4;
+  }
+
+  /* The label stays in view while a long row, such as a year of papers, scrolls. */
+  @media (min-width: 58.01rem) {
+    .row__head {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+      align-self: start;
+    }
+  }
+
+  .row__more {
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 58rem) {
+    .row__inner {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1rem;
+      padding-block: 1.75rem;
+    }
+
+    .row__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .row__more {
+      margin-top: 0;
+    }
+  }
+</style>

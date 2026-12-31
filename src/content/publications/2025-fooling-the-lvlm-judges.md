@@ -10,9 +10,12 @@ authors:
 venue: EMNLP 2025
 year: 2025
 description: >-
-  An analysis of visual biases that distort large vision–language model
-  judgments.
+  Small visual edits, such as writing the request on top of the image, make
+  vision-language judges give higher scores than the image deserves.
 paperUrl: https://aclanthology.org/2025.emnlp-main.1182/
+areas:
+  - trustworthy-evaluation
+  - multimodal-and-feedback
 selected: true
 showOnHome: true
 labEra: pre-lumi

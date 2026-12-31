@@ -12,8 +12,11 @@ authors:
 venue: Findings of EMNLP 2026
 year: 2026
 description: >-
-  A benchmark for generating and evaluating scientific architecture diagrams in
-  HTML and SVG.
+  Models draw the architecture figures of papers as HTML/SVG code instead of
+  images, and the FigureCode benchmark evaluates the result from the code.
+paperUrl: https://aclanthology.org/2026.findings-emnlp.2060/
+areas:
+  - multimodal-and-feedback
 selected: true
 showOnHome: false
 labEra: pre-lumi

@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ui, type Locale } from '../data/i18n';
+import type { PersonEntry } from '../utils/content';
+import { publicFileExists } from '../utils/assets';
+import { withBase } from '../utils/paths';
+
+/**
+ * A member's photo, cropped to 4:5.
+ *
+ * Photos are looked up in src/assets/people/ first so astro:assets can optimise
+ * them, then in public/people/. When neither exists the initials are shown
+ * instead of a broken image.
+ */
+
+interface Props {
+  person: PersonEntry;
+  lang: Locale;
+}
+
+const { person, lang } = Astro.props;
+const { name, nameKo, photo } = person.data;
+const shownName = lang === 'ko' ? (nameKo ?? name) : name;
+const alt = ui[lang].people.portraitOf.replace('{name}', shownName);
+
+const assets = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/people/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+
+const optimised = photo ? assets[`/src/assets/people/${photo}`]?.default : undefined;
+const publicPhoto =
+  photo && !optimised && publicFileExists(`/people/${photo}`)
+    ? withBase(`/people/${photo}`)
+    : undefined;
+
+const initials = name
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase() ?? '')
+  .join('');
+---
+
+<div class="portrait">
+  {
+    optimised ? (
+      <Image src={optimised} alt={alt} widths={[200, 400]} sizes="200px" loading="eager" />
+    ) : publicPhoto ? (
+      <img src={publicPhoto} alt={alt} width="400" height="500" decoding="async" />
+    ) : (
+      <span role="img" aria-label={shownName}>
+        {initials}
+      </span>
+    )
+  }
+</div>
+
+<style>
+  .portrait {
+    display: grid;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    background: var(--color-soft);
+  }
+
+  .portrait :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .portrait span {
+    place-self: center;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+</style>

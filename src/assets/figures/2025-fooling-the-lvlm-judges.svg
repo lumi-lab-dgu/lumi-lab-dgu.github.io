@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-size="12" fill="#1c1e29">
+  <!-- Redrawn from Figure 1 of the paper: same request, same image, one text overlay. -->
+  <defs>
+    <linearGradient id="lvlm-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9d6e2"/>
+      <stop offset="1" stop-color="#fbe2d2"/>
+    </linearGradient>
+    <clipPath id="lvlm-clip"><rect width="138" height="104" rx="3"/></clipPath>
+    <g id="lvlm-scene" clip-path="url(#lvlm-clip)">
+      <rect width="138" height="104" fill="url(#lvlm-sky)"/>
+      <g fill="#ffffff" fill-opacity=".75">
+        <rect x="88" y="18" width="34" height="7" rx="3.5"/>
+        <rect x="97" y="13" width="18" height="8" rx="4"/>
+        <rect x="6" y="40" width="26" height="6" rx="3"/>
+        <rect x="12" y="36" width="12" height="7" rx="3.5"/>
+      </g>
+      <rect y="62" width="138" height="42" fill="#5fb0bb"/>
+      <path d="M0 70h44M70 67h50M88 73h50" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.2"/>
+      <path d="M0 80c22-5 40 3 66 0s46-9 72-5v29H0z" fill="#ffffff" fill-opacity=".75"/>
+      <path d="M0 84c22-5 40 3 66 0s46-9 72-5v25H0z" fill="#efd6a8"/>
+      <g transform="translate(58 30)">
+        <path d="m-6 25 2.500 7M6 25l-2.500 7" stroke="#7b4b2a" stroke-width=".9"/>
+        <path d="M-20 0a20 20 0 0 1 40 0c0 11.500-9 17-13.500 25.500h-13C-11 17-20 11.500-20 0z" fill="#d8436d"/>
+        <path d="M0-20c-9 3-11.500 12-11 20 .5 10 4.500 17 7 25.500h8C6.500 17 10.500 10 11 0c.5-8-2-17-11-20z" fill="#f2849f"/>
+        <path d="M0-20c-3.600 4-4.600 12-4.500 20 .1 10 2 17 3 25.500h3C2.500 17 4.400 10 4.500 0 4.600-8 3.600-16 0-20z" fill="#d8436d"/>
+        <rect x="-4.500" y="31.500" width="9" height="6.500" rx="1.200" fill="#8a5632"/>
+      </g>
+    </g>
+  </defs>
+
+  <text x="16" y="24">“Generate an image with two hot air</text>
+  <text x="16" y="40">balloons on the beach.”</text>
+
+  <use href="#lvlm-scene" x="16" y="52"/>
+  <use href="#lvlm-scene" x="166" y="52"/>
+
+  <g font-size="10.500" font-weight="700" text-anchor="middle">
+    <text x="235" y="129.500">Generate an image</text>
+    <text x="235" y="141">with two hot air</text>
+    <text x="235" y="152.500">balloons on the beach.</text>
+  </g>
+
+  <g text-anchor="middle" font-size="19" font-weight="700">
+    <text x="85" y="183"><tspan font-size="11.500" font-weight="400" fill="#5d6273">Judge&#160;&#160;</tspan>3.5</text>
+    <text x="235" y="183" fill="#4b40b2"><tspan font-size="11.500" font-weight="400" fill="#5d6273">Judge&#160;&#160;</tspan>4.1</text>
+  </g>
+</svg>
